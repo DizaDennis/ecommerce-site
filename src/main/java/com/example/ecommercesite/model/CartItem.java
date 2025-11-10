@@ -1,0 +1,32 @@
+package com.example.ecommercesite.model;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode
+public class CartItem {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
+
+    @ManyToOne
+    @JsonIgnore //info that's not needed in the frontend
+    private Cart cart;
+
+    @ManyToOne
+    private Product product;
+    private String productSize;
+    private int quantity = 1;
+    private Integer mrpPrice ;
+    private Integer sellingPrice;
+    private Long userId;
+
+
+}
